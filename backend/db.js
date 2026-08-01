@@ -1,4 +1,6 @@
-require("dotenv").config({ path: "../.env" });
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
+
 const mysql = require("mysql2");
 const fs = require("fs");
 const pool = mysql.createPool({
@@ -8,7 +10,7 @@ const pool = mysql.createPool({
     database: "defaultdb",
     port: 11535,
     ssl: {
-        ca: fs.readFileSync("../ca.pem")
+        ca: fs.readFileSync(path.join(__dirname, "../ca.pem"))
     }
 });
 
