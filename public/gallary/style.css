@@ -1,0 +1,163 @@
+/* Gallery Page - Imam Ghazali Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #FAF3E0;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+    background: #0B5E3F;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#go-back-btn {
+    background: #b8860b;
+    color: white;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#go-back-btn:hover {
+    background: #a0750a;
+    transform: scale(1.03);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FAF3E0;
+    letter-spacing: 1px;
+}
+
+/* ── Main ── */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+#hero-text {
+    color: #1e1e2a;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+#hero-text::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: #b8860b;
+    margin: 0.5rem auto 0;
+    border-radius: 4px;
+}
+
+
+/* ── Image Grid ── */
+#image-container-main {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+#image-container-main img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    border: 2px solid transparent;
+}
+
+#image-container-main img:hover {
+    transform: scale(1.02);
+    border-color: #b8860b;
+    box-shadow: 0 10px 32px rgba(184,134,11,0.2);
+}
+
+/* ── Empty state ── */
+#image-container-main:empty::after {
+    content: 'No images uploaded yet. Select one above.';
+    display: block;
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #8a8478;
+    font-style: italic;
+    padding: 3rem 0;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    #hero-text {
+        font-size: 1.5rem;
+    }
+
+    #image-container-main {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    #image-container-main img {
+        height: 160px;
+    }
+
+    #input {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    #go-back-btn {
+        font-size: 0.75rem;
+        padding: 0.4rem 1rem;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    #image-container-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+    }
+
+    #image-container-main img {
+        height: 130px;
+    }
+}
