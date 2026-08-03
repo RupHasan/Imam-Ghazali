@@ -22,8 +22,32 @@
 
         <main>
             <h2 id="hero-text">There are some images of our organaization.</h2>
-            
+
             <div id="image-container-main"></div>
+
+            <!-- Lightbox / Dialog -->
+            <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+                <span class="close-btn">&times;</span>
+                <img id="lightbox-img" src="" alt="Full view" />
+            </div>
+
+            <label for="image-input" class="upload-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path
+                        d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"
+                        fill="white"
+                    />
+                </svg>
+                Upload Image
+            </label>
+
+            <input
+                type="file"
+                accept="image/*"
+                id="image-input"
+                onchange="render()"
+                hidden
+            />
         </main>
 
         <script src="script.js"></script>
