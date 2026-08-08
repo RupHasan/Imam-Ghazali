@@ -1430,3 +1430,160 @@ footer > p {
     font-size: 0.7rem;
   }
 }
+
+/* ==========================================
+   DEVELOPER CREDIT FOOTER
+   ========================================== */
+
+.credit-footer {
+  background: linear-gradient(135deg, #0a0a1a 0%, #141425 100%);
+  border-top: 2px solid var(--accent);
+  padding: 2rem 2rem 1.5rem;
+  margin-top: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle decorative glow */
+.credit-footer::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(184, 134, 11, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.credit-footer .credit-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.credit-footer .credit-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border-radius: 2px;
+}
+
+.credit-footer .credit-text {
+  color: #8a8478;
+  font-size: 0.85rem;
+  text-align: center;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+.credit-footer .credit-text strong {
+  color: var(--bg-secondary);
+  font-weight: 600;
+}
+
+.credit-footer .credit-text .highlight {
+  color: var(--accent);
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.credit-footer .credit-text .highlight:hover {
+  color: var(--accent-light);
+}
+
+/* Credit Links */
+.credit-footer .credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 2rem;
+  margin-top: 0.3rem;
+}
+
+.credit-footer .credit-links a {
+  color: #8a8478;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+.credit-footer .credit-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.credit-footer .credit-links a:hover {
+  color: var(--bg-secondary);
+}
+
+.credit-footer .credit-links a:hover::after {
+  width: 100%;
+}
+
+.credit-footer .credit-links a .icon {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+.credit-footer .credit-links a:hover .icon {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .credit-footer {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .credit-footer .credit-text {
+    font-size: 0.75rem;
+  }
+
+  .credit-footer .credit-links {
+    gap: 1rem 1.5rem;
+  }
+
+  .credit-footer .credit-links a {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .credit-footer {
+    padding: 1.2rem 0.8rem 0.8rem;
+  }
+
+  .credit-footer .credit-text {
+    font-size: 0.65rem;
+  }
+
+  .credit-footer .credit-links {
+    gap: 0.8rem 1.2rem;
+  }
+
+  .credit-footer .credit-links a {
+    font-size: 0.6rem;
+  }
+
+  .credit-footer .credit-divider {
+    width: 50px;
+  }
+}
